@@ -1,37 +1,204 @@
-/* 整体背景色：稍深一点的淡灰 */
+/* ============================================
+   Delta's Blog - 紫色极客主题自定义样式
+   致敬 The Big Bang Theory · Bazinga!
+   统一维护在 source/css/glassBg.css（主题升级不丢失）
+   ============================================ */
+
+/* ---------- 全局背景（由 backgroundize.js 加载 bg.webp） ---------- */
 body {
-  background-color: #d3b4f3; /* 比 #f2f3f5 更明显 */
+  background-color: #efe9f7;
+  background-attachment: fixed;
 }
 
-/* 导航栏美化 */
+/* ---------- 导航栏：深紫毛玻璃 ---------- */
 #navbar {
-  background: rgba(197, 228, 244, 0.95);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 2px 8px rgba(234, 237, 149, 0.05);
+  background: rgba(91, 44, 141, 0.82) !important;
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 2px 16px rgba(74, 43, 122, 0.18);
 }
 
-/* 卡片和文章区域美化 */
-.card, .post, .archive, .page, .category, .tag {
-  background: #e9f3c6;
-  border-radius: 10px;
-  box-shadow: 0 4px 16px rgba(116, 114, 114, 0.08); /* 阴影稍重一点 */
-  padding: 24px;
-  margin-bottom: 20px;
-  transition: all 0.3s ease; /* 加一点hover动画 */
+#navbar a,
+#navbar .navbar-text,
+#navbar .nav-name {
+  color: #f3eafc !important;
 }
 
-.card:hover, .post:hover, .archive:hover, .page:hover, .category:hover, .tag:hover {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); /* 悬停时更有立体感 */
+#navbar a:hover {
+  color: #ffffff !important;
 }
 
-/* 正文文字柔和 */
-body, .post-content {
-  color: #333333;
-  font-family: 'Noto Sans SC', 'Lato', 'Helvetica Neue', sans-serif;
+/* ---------- 卡片 / 文章面板：半透明毛玻璃 ---------- */
+.card,
+.post,
+.archive,
+.page,
+.category,
+.tag,
+#board,
+.sidebar-panel {
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(155, 110, 200, 0.16);
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(74, 43, 122, 0.10);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
-/* 页脚柔和背景 */
+.card:hover,
+.post:hover,
+#board:hover {
+  box-shadow: 0 12px 32px rgba(74, 43, 122, 0.18);
+}
+
+/* ---------- 标题与强调色 ---------- */
+h1, h2, h3, h4, h5, h6 {
+  color: #4a2b7a !important;
+}
+
+a {
+  color: #7b3fb5;
+}
+
+a:hover {
+  color: #9d5fd0;
+}
+
+/* 文章标题 */
+.post-title,
+.post-content h1,
+.post-content h2 {
+  color: #4a2b7a !important;
+}
+
+/* ---------- 标签 / 分类小圆角 ---------- */
+.label,
+.badge,
+.tag-item,
+.category-item {
+  border-radius: 999px;
+}
+
+/* ---------- 代码区块紫色点缀 ---------- */
+code {
+  color: #7b3fb5;
+}
+
+pre {
+  border-left: 3px solid #9d5fd0;
+}
+
+/* ---------- 页脚 ---------- */
 #footer {
-  background-color: #8282f4;
+  background: rgba(91, 44, 141, 0.88) !important;
+  color: #efe6f8 !important;
+  backdrop-filter: blur(8px);
 }
 
+#footer a {
+  color: #d9b3ff !important;
+}
+
+/* ---------- 按钮 ---------- */
+.btn,
+button {
+  border-radius: 8px;
+}
+
+/* ============================================
+   暗色模式适配
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #171122;
+  }
+
+  #navbar {
+    background: rgba(36, 22, 54, 0.86) !important;
+    border-bottom-color: rgba(185, 138, 232, 0.18);
+  }
+
+  .card,
+  .post,
+  .archive,
+  .page,
+  .category,
+  .tag,
+  #board,
+  .sidebar-panel {
+    background: rgba(36, 27, 51, 0.86) !important;
+    border-color: rgba(155, 110, 200, 0.22);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  h1, h2, h3, h4, h5, h6,
+  .post-title,
+  .post-content h1,
+  .post-content h2 {
+    color: #e6d9f5 !important;
+  }
+
+  a { color: #b98ae8; }
+  a:hover { color: #d0a8f0; }
+  code { color: #c9a0ef; }
+
+  #footer {
+    background: rgba(36, 22, 54, 0.92) !important;
+    color: #d6cbe6 !important;
+  }
+}
+
+/* Fluid 手动切换暗色模式使用 html[data-user-color-scheme="dark"] */
+html[data-user-color-scheme="dark"] body {
+  background-color: #171122;
+}
+
+html[data-user-color-scheme="dark"] #navbar {
+  background: rgba(36, 22, 54, 0.86) !important;
+  border-bottom-color: rgba(185, 138, 232, 0.18);
+}
+
+html[data-user-color-scheme="dark"] .card,
+html[data-user-color-scheme="dark"] .post,
+html[data-user-color-scheme="dark"] #board,
+html[data-user-color-scheme="dark"] .archive,
+html[data-user-color-scheme="dark"] .page {
+  background: rgba(36, 27, 51, 0.86) !important;
+  border-color: rgba(155, 110, 200, 0.22);
+}
+
+html[data-user-color-scheme="dark"] h1,
+html[data-user-color-scheme="dark"] h2,
+html[data-user-color-scheme="dark"] h3,
+html[data-user-color-scheme="dark"] .post-title {
+  color: #e6d9f5 !important;
+}
+
+html[data-user-color-scheme="dark"] a { color: #b98ae8; }
+html[data-user-color-scheme="dark"] code { color: #c9a0ef; }
+
+html[data-user-color-scheme="dark"] #footer {
+  background: rgba(36, 22, 54, 0.92) !important;
+  color: #d6cbe6 !important;
+}
+
+/* ---------- 首屏文字可读性：紫色蒙版 + 文字阴影 ---------- */
+#banner .mask {
+  background-color: rgba(43, 20, 66, 0.52) !important;
+}
+
+#banner .banner-text,
+#banner .h2,
+#banner #subtitle {
+  color: #ffffff !important;
+  text-shadow: 0 2px 12px rgba(28, 10, 48, 0.85), 0 0 4px rgba(28, 10, 48, 0.6);
+}
+
+/* ---------- 小屏适配 ---------- */
+@media (max-width: 768px) {
+  .card, .post, #board {
+    border-radius: 10px;
+  }
+}

@@ -1,11 +1,33 @@
-// 在电脑端显示的背景图片链接
-const desktopBgImageUrl = "url('/img/default.webp')";
+(function () {
+  // 自定义背景：优先使用 source/img/bg.webp，缺失时回退到主题自带 default.png
+  // 只在存在 #web_bg 容器时运行，避免重复注入造成多次绑定
+  var bg = document.getElementById('web_bg');
+  if (!bg) return;
+  if (bg.dataset.bound === 'true') return;
+  bg.dataset.bound = 'true';
 
-// 在电脑端设置背景图片
-document.querySelector('#web_bg').setAttribute('style', `background-image: ${desktopBgImageUrl};position: fixed;width: 100%;height: 100%;z-index: -1;background-size: cover;`);
+  var candidates = ['/img/bg.webp', '/img/default.png'];
+  var index = 0;
 
-// 设置 banner 的背景图片为空
-document.querySelector("#banner").setAttribute('style', 'background-image: none');
+  function tryLoad() {
+    if (index >= candidates.length) return;
+    var url = candidates[index++];
+    var probe = new Image();
+    probe.onload = function () {
+      bg.style.backgroundImage = 'url("' + url + '")';
+      bg.style.position = 'fixed';
+      bg.style.top = '0';
+      bg.style.left = '0';
+      bg.style.width = '100%';
+      bg.style.height = '100%';
+      bg.style.zIndex = '-1';
+      bg.style.backgroundSize = 'cover';
+      bg.style.backgroundPosition = 'center';
+      bg.style.backgroundAttachment = 'fixed';
+    };
+    probe.onerror = tryLoad;
+    probe.src = url;
+  }
 
-// 设置 banner 的. mask 背景颜色透明
-document.querySelector("#banner .mask").setAttribute('style', 'background-color: rgba(0,0,0,0)');
+  tryLoad();
+})();

@@ -11,21 +11,21 @@
 
 
 
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.svg">
+  <link rel="icon" href="/img/favicon.svg">
   
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
-  <meta name="theme-color" content="#2f4154">
+  <meta name="theme-color" content="#5b2c8d">
   <meta name="author" content="Delta">
-  <meta name="keywords" content="">
+  <meta name="keywords" content="Delta,博客,编程,物理,生活大爆炸,Python,Go">
   
     <meta name="description" content="这里看的是刘丹冰老师的视频。 在容器中运行： 12docker pull golangdocker run -it -v D:&#x2F;go_projects:&#x2F;go&#x2F;src&#x2F;study -w &#x2F;go&#x2F;src&#x2F;study --name go-dev golang bash  一、 常见的变量声明类型 123456789&#x2F;&#x2F; 声明全局变量：方法1、2、3&#x2F;&#x2F; 方法4只能用来声明局部变量var a int &#x2F;">
 <meta property="og:type" content="article">
 <meta property="og:title" content="8h速通Golang基础">
-<meta property="og:url" content="http://example.com/2025/07/27/8h%E9%80%9F%E9%80%9AGolang%E5%9F%BA%E7%A1%80/index.html">
+<meta property="og:url" content="https://delta3634.github.io/2025/07/27/8h%E9%80%9F%E9%80%9AGolang%E5%9F%BA%E7%A1%80/index.html">
 <meta property="og:site_name" content="Delta">
 <meta property="og:description" content="这里看的是刘丹冰老师的视频。 在容器中运行： 12docker pull golangdocker run -it -v D:&#x2F;go_projects:&#x2F;go&#x2F;src&#x2F;study -w &#x2F;go&#x2F;src&#x2F;study --name go-dev golang bash  一、 常见的变量声明类型 123456789&#x2F;&#x2F; 声明全局变量：方法1、2、3&#x2F;&#x2F; 方法4只能用来声明局部变量var a int &#x2F;">
 <meta property="og:locale" content="zh_CN">
@@ -84,7 +84,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":"Ege3qtslvoDkxjoOcgWTIfK4-gzGzoHsz","app_key":"XQm2hjsW66138F3PNUPluimQ","server_url":"https://ege3qtsl.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":true},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"delta3634.github.io","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":"Ege3qtslvoDkxjoOcgWTIfK4-gzGzoHsz","app_key":"XQm2hjsW66138F3PNUPluimQ","server_url":"https://ege3qtsl.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":true},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -126,11 +126,13 @@
 </script>
 
 <!-- hexo injector head_end start -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
 <!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
-<body><!-- hexo injector body_begin start --><div id="web_bg"></div><!-- hexo injector body_begin end -->
+<body><!-- hexo injector body_begin start --><div id="web_bg" aria-hidden="true"></div><!-- hexo injector body_begin end -->
   
 
   <header>
@@ -236,9 +238,9 @@
   
 
 <div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner-post.webp') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.5)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
@@ -671,7 +673,7 @@
   <div class="license-box my-3">
     <div class="license-title">
       <div>8h速通Golang基础</div>
-      <div>http://example.com/2025/07/27/8h速通Golang基础/</div>
+      <div>https://delta3634.github.io/2025/07/27/8h速通Golang基础/</div>
     </div>
     <div class="license-meta">
       
@@ -865,7 +867,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <span>Bazinga! · Smart is the new sexy.</span> <i class="iconfont icon-love"></i> <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <span>&</span> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
     </div>
   
   
@@ -1124,5 +1126,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script src="/js/backgroundize.js"></script><!-- hexo injector body_end end --></body>
+</body>
 </html>

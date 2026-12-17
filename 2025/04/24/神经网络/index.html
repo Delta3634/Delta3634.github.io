@@ -11,70 +11,70 @@
 
 
 
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.svg">
+  <link rel="icon" href="/img/favicon.svg">
   
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
-  <meta name="theme-color" content="#2f4154">
+  <meta name="theme-color" content="#5b2c8d">
   <meta name="author" content="Delta">
-  <meta name="keywords" content="">
+  <meta name="keywords" content="Delta,博客,编程,物理,生活大爆炸,Python,Go">
   
     <meta name="description" content="写在前面：  声明：本文所有图片均来自bilibiliup主编程八点档的讲解视频，点击即可跳转其主页编程八点档 写这个学习笔记的本意是想要快速入门机器学习，并跑通在Github上找到的minst手写数字识别的代码 所以没有去听大名鼎鼎的吴恩达机器学习…在B站找了很多视频发现编程八点档讲的很清楚且时长比较短，适合短期内想要对机器学习和神经网络有一个大体了解的小白观看~~~   （一）机器学习要素">
 <meta property="og:type" content="article">
 <meta property="og:title" content="神经网络">
-<meta property="og:url" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/index.html">
+<meta property="og:url" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/index.html">
 <meta property="og:site_name" content="Delta">
 <meta property="og:description" content="写在前面：  声明：本文所有图片均来自bilibiliup主编程八点档的讲解视频，点击即可跳转其主页编程八点档 写这个学习笔记的本意是想要快速入门机器学习，并跑通在Github上找到的minst手写数字识别的代码 所以没有去听大名鼎鼎的吴恩达机器学习…在B站找了很多视频发现编程八点档讲的很清楚且时长比较短，适合短期内想要对机器学习和神经网络有一个大体了解的小白观看~~~   （一）机器学习要素">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%871_%E5%9B%9B%E5%A4%A7%E8%A6%81%E7%B4%A0.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%872_%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%9A%84%E5%88%86%E7%B1%BB.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%873_%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0%E7%9A%84%E8%BF%87%E7%A8%8B.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%874.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%875_%E6%97%A0%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%876_%E5%8D%8A%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%877_%E4%B8%80%E4%B8%AA%E6%9E%84%E5%BB%BA%E5%87%BA%E6%9D%A5%E7%9A%84%E6%A8%A1%E5%9E%8B%E4%BE%8B%E5%AD%90.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%878.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%879_%E8%B6%85%E5%8F%82%E6%95%B0%E6%B6%89%E5%8F%8A%E7%9A%84%E9%97%AE%E9%A2%98.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8710_%E4%B8%8D%E6%96%AD%E8%B0%83%E6%95%B4%E7%9B%B4%E5%88%B0%E6%89%BE%E5%88%B0%E8%B6%85%E5%8F%82%E6%95%B0%E7%9A%84%E8%BF%87%E7%A8%8B.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8711_%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8712_%E5%B8%B8%E8%A7%84%E6%83%85%E5%86%B5%E4%B8%8B%E7%9A%84%E6%95%B0%E6%8D%AE%E9%9B%86%E5%88%92%E5%88%86%E6%83%85%E5%86%B5.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8713_%E4%BD%BF%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0%E5%BE%97%E5%88%B0%E7%9A%84%E5%80%BC%E6%9C%80%E5%B0%8F%E5%8C%96.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8714_%E5%87%B8%E5%87%BD%E6%95%B0.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8715_%E9%9D%9E%E5%87%B8%E5%87%BD%E6%95%B0.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8717_Sigmoid%E5%87%BD%E6%95%B0%E6%9B%B2%E7%BA%BF.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8718_%E6%B5%85%E5%B1%82%E6%A8%A1%E5%9E%8B.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8719_%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8720_%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8721_%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD%E5%88%B0w11%E7%9A%84%E6%83%85%E5%86%B5.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8722_%E6%B1%82%E5%81%8F%E5%AF%BC%E7%9A%84%E8%BF%87%E7%A8%8B.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8723_Sigmoid%E5%87%BD%E6%95%B0%E5%8F%8A%E5%85%B6%E5%AF%BC%E6%95%B0.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8724_tahn%E5%87%BD%E6%95%B0%E5%8F%8A%E5%85%B6%E5%AF%BC%E6%95%B0.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8725_Relu%E5%87%BD%E6%95%B0%E5%8F%8A%E5%85%B6%E5%AF%BC%E6%95%B0.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8726_%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD%E6%97%B6%E5%8F%97%E5%BD%B1%E5%93%8D%E7%9A%84%E5%8E%9F%E5%9B%A0.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8727_Leaky_ReLU%E7%9A%84%E8%A1%A8%E8%BE%BE%E5%BC%8F.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8728.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8729_ELU%E5%87%BD%E6%95%B0.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8730_Swish%E5%87%BD%E6%95%B0.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8731_%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8732.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8733.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8734.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8735.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8736_%E4%B8%80%E4%B8%AA%E7%AE%80%E5%8D%95%E7%9A%84%E5%8D%B7%E7%A7%AF%E8%BF%87%E7%A8%8B.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8737.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8738_%E4%B8%89%E9%80%9A%E9%81%93%E5%8D%B7%E7%A7%AF%E7%9A%84%E4%B8%80%E4%B8%AA%E4%BE%8B%E5%AD%90.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8739_%E5%8D%B7%E7%A7%AF%E5%B1%82.png">
-<meta property="og:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8740.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%871_%E5%9B%9B%E5%A4%A7%E8%A6%81%E7%B4%A0.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%872_%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%9A%84%E5%88%86%E7%B1%BB.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%873_%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0%E7%9A%84%E8%BF%87%E7%A8%8B.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%874.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%875_%E6%97%A0%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%876_%E5%8D%8A%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%877_%E4%B8%80%E4%B8%AA%E6%9E%84%E5%BB%BA%E5%87%BA%E6%9D%A5%E7%9A%84%E6%A8%A1%E5%9E%8B%E4%BE%8B%E5%AD%90.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%878.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%879_%E8%B6%85%E5%8F%82%E6%95%B0%E6%B6%89%E5%8F%8A%E7%9A%84%E9%97%AE%E9%A2%98.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8710_%E4%B8%8D%E6%96%AD%E8%B0%83%E6%95%B4%E7%9B%B4%E5%88%B0%E6%89%BE%E5%88%B0%E8%B6%85%E5%8F%82%E6%95%B0%E7%9A%84%E8%BF%87%E7%A8%8B.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8711_%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8712_%E5%B8%B8%E8%A7%84%E6%83%85%E5%86%B5%E4%B8%8B%E7%9A%84%E6%95%B0%E6%8D%AE%E9%9B%86%E5%88%92%E5%88%86%E6%83%85%E5%86%B5.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8713_%E4%BD%BF%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0%E5%BE%97%E5%88%B0%E7%9A%84%E5%80%BC%E6%9C%80%E5%B0%8F%E5%8C%96.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8714_%E5%87%B8%E5%87%BD%E6%95%B0.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8715_%E9%9D%9E%E5%87%B8%E5%87%BD%E6%95%B0.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8717_Sigmoid%E5%87%BD%E6%95%B0%E6%9B%B2%E7%BA%BF.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8718_%E6%B5%85%E5%B1%82%E6%A8%A1%E5%9E%8B.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8719_%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8720_%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8721_%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD%E5%88%B0w11%E7%9A%84%E6%83%85%E5%86%B5.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8722_%E6%B1%82%E5%81%8F%E5%AF%BC%E7%9A%84%E8%BF%87%E7%A8%8B.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8723_Sigmoid%E5%87%BD%E6%95%B0%E5%8F%8A%E5%85%B6%E5%AF%BC%E6%95%B0.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8724_tahn%E5%87%BD%E6%95%B0%E5%8F%8A%E5%85%B6%E5%AF%BC%E6%95%B0.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8725_Relu%E5%87%BD%E6%95%B0%E5%8F%8A%E5%85%B6%E5%AF%BC%E6%95%B0.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8726_%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD%E6%97%B6%E5%8F%97%E5%BD%B1%E5%93%8D%E7%9A%84%E5%8E%9F%E5%9B%A0.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8727_Leaky_ReLU%E7%9A%84%E8%A1%A8%E8%BE%BE%E5%BC%8F.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8728.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8729_ELU%E5%87%BD%E6%95%B0.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8730_Swish%E5%87%BD%E6%95%B0.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8731_%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8732.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8733.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8734.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8735.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8736_%E4%B8%80%E4%B8%AA%E7%AE%80%E5%8D%95%E7%9A%84%E5%8D%B7%E7%A7%AF%E8%BF%87%E7%A8%8B.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8737.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8738_%E4%B8%89%E9%80%9A%E9%81%93%E5%8D%B7%E7%A7%AF%E7%9A%84%E4%B8%80%E4%B8%AA%E4%BE%8B%E5%AD%90.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8739_%E5%8D%B7%E7%A7%AF%E5%B1%82.png">
+<meta property="og:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%8740.png">
 <meta property="article:published_time" content="2025-04-24T10:09:23.000Z">
 <meta property="article:modified_time" content="2025-04-25T03:30:41.537Z">
 <meta property="article:author" content="Delta">
 <meta property="article:tag" content="学习笔记">
 <meta property="article:tag" content="Markdown">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="http://example.com/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%871_%E5%9B%9B%E5%A4%A7%E8%A6%81%E7%B4%A0.png">
+<meta name="twitter:image" content="https://delta3634.github.io/2025/04/24/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E5%9B%BE%E7%89%871_%E5%9B%9B%E5%A4%A7%E8%A6%81%E7%B4%A0.png">
   
   
   
@@ -120,7 +120,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":"Ege3qtslvoDkxjoOcgWTIfK4-gzGzoHsz","app_key":"XQm2hjsW66138F3PNUPluimQ","server_url":"https://ege3qtsl.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":true},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"delta3634.github.io","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":"Ege3qtslvoDkxjoOcgWTIfK4-gzGzoHsz","app_key":"XQm2hjsW66138F3PNUPluimQ","server_url":"https://ege3qtsl.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":true},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -162,11 +162,13 @@
 </script>
 
 <!-- hexo injector head_end start -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
 <!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
 
 
-<body><!-- hexo injector body_begin start --><div id="web_bg"></div><!-- hexo injector body_begin end -->
+<body><!-- hexo injector body_begin start --><div id="web_bg" aria-hidden="true"></div><!-- hexo injector body_begin end -->
   
 
   <header>
@@ -272,9 +274,9 @@
   
 
 <div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+     style="background: url('/img/banner-post.webp') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.5)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
@@ -916,7 +918,7 @@
   <div class="license-box my-3">
     <div class="license-title">
       <div>神经网络</div>
-      <div>http://example.com/2025/04/24/神经网络/</div>
+      <div>https://delta3634.github.io/2025/04/24/神经网络/</div>
     </div>
     <div class="license-meta">
       
@@ -1110,7 +1112,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <span>Bazinga! · Smart is the new sexy.</span> <i class="iconfont icon-love"></i> <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <span>&</span> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
     </div>
   
   
@@ -1369,5 +1371,5 @@
   <noscript>
     <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
   </noscript>
-<!-- hexo injector body_end start --><script src="/js/backgroundize.js"></script><!-- hexo injector body_end end --></body>
+</body>
 </html>
